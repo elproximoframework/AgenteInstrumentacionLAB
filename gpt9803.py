@@ -84,12 +84,11 @@ class GPT9803:
             idn = self.query("*IDN?")
             logger.info("Connected device: %s", idn)
             
-            # Extract model name
+            # Accept both manufacturer-first and model-first identification replies.
             parts = idn.split(",")
-            if len(parts) >= 2:
-                self.device_model = parts[1].strip()
-            else:
-                self.device_model = idn
+            self.device_model = parts[1].strip() if len(parts) >= 2 else idn
+            if "GPT-" not in self.device_model:
+                self.device_model = parts[0].strip()
                 
             if "GPT-" not in self.device_model:
                 self.disconnect()
